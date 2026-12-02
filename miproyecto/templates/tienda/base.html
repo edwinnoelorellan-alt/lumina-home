@@ -1,0 +1,140 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Lumina Home: iluminación, textiles y objetos serenos para crear un hogar lleno de calma, textura y luz."
+    />
+    <title>{% block title %}Lumina Home — Luz y calidez para tu espacio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <div class="announcement">
+      Envío gratis desde 300 mx · Devoluciones fáciles en 30 días
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" />
+        <label class="menu-button" for="nav-toggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </label>
+
+        <a class="brand" href="{% url 'inicio' %}" aria-label="Lumina Home, inicio">Lumina Home</a>
+
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <a href="{% url 'categoria' 'Iluminación' %}">Iluminación</a>
+          <a href="{% url 'categoria' 'Textiles' %}">Textiles</a>
+          <a href="{% url 'categoria' 'Decoración' %}">Decoración</a>
+          <a href="{% url 'nuestra_esencia' %}">Nuestra esencia</a>
+          <a class="sale-link" href="{% url 'categoria' 'Ofertas' %}">Ofertas</a>
+        </nav>
+
+        <div class="header-actions">
+          <form class="search" role="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="m15.5 15.5 5 5"></path>
+            </svg>
+            <label class="visually-hidden" for="search">Buscar productos</label>
+            <input id="search" type="search" placeholder="Buscar productos" />
+          </form>
+          <a class="icon-link account-link" href="{% url 'inicio' %}#newsletter" aria-label="Mi cuenta">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5.5 20c.7-4 2.8-6 6.5-6s5.8 2 6.5 6"></path>
+            </svg>
+          </a>
+          <a class="icon-link bag-link" href="{% url 'ver_bolsa' %}" aria-label="Ver bolsa de compras">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 8h16l-1 12H5L4 8Z"></path>
+              <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+            </svg>
+          </a>
+        </div>
+
+        <nav class="mobile-nav" aria-label="Navegación móvil">
+          <a href="{% url 'categoria' 'Iluminación' %}">Iluminación</a>
+          <a href="{% url 'categoria' 'Textiles' %}">Textiles</a>
+          <a href="{% url 'categoria' 'Decoración' %}">Decoración</a>
+          <a href="{% url 'nuestra_esencia' %}">Nuestra esencia</a>
+          <a class="sale-link" href="{% url 'categoria' 'Ofertas' %}">Ofertas</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      {% block content %}
+      {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-intro">
+          <a class="brand footer-brand" href="{% url 'inicio' %}">Lumina Home</a>
+          <p>
+            Objetos con alma para transformar lo cotidiano en un hogar lleno de calma,
+            textura y luz.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h2>Explora</h2>
+          <a href="{% url 'categoria' 'Iluminación' %}">Iluminación</a>
+          <a href="{% url 'categoria' 'Textiles' %}">Textiles</a>
+          <a href="{% url 'categoria' 'Decoración' %}">Decoración</a>
+          <a href="{% url 'categoria' 'Ofertas' %}">Ofertas</a>
+        </div>
+        <div class="footer-column">
+          <h2>Ayuda</h2>
+          <a href="mailto:hola@luminahome.mx">Contacto</a>
+          <a href="{% url 'nuestra_esencia' %}">Nuestra esencia</a>
+          <a href="{% url 'ver_bolsa' %}">Bolsa de compras</a>
+        </div>
+        <div class="footer-column">
+          <h2>Síguenos</h2>
+          <a href="{% url 'inicio' %}#newsletter">Instagram</a>
+          <a href="{% url 'inicio' %}#newsletter">Pinterest</a>
+          <a href="{% url 'inicio' %}#newsletter">Newsletter</a>
+        </div>
+      </div>
+      <div class="footer-bottom container">
+        <span>© 2026 Lumina Home</span>
+        <div>
+          <a href="{% url 'inicio' %}#newsletter">Privacidad</a>
+          <a href="{% url 'inicio' %}#newsletter">Cookies</a>
+          <a href="{% url 'inicio' %}#newsletter">Condiciones</a>
+        </div>
+        <span>Diseñado con calma en México</span>
+      </div>
+    </footer>
+
+    <script type="text/javascript">
+      (function(d, t) {
+        var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+        v.onload = function() {
+          window.voiceflow.chat.load({
+            verify: { projectID: '6b03beb0c3ff2ccdb352a39e' },
+            url: 'https://general-runtime.voiceflow.com',
+            voice: {
+              url: 'https://runtime-api.voiceflow.com'
+            }
+          });
+        }
+        v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs';
+        v.type = 'text/javascript';
+        s.parentNode.insertBefore(v, s);
+      })(document, 'script');
+    </script>
+  </body>
+</html>

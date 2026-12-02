@@ -1,0 +1,46 @@
+{% extends 'tienda/base.html' %}
+
+{% block title %}Nuestra esencia — Lumina Home{% endblock %}
+
+{% block content %}
+  <section class="story section container">
+    <div class="story-copy">
+      <p class="eyebrow eyebrow-clay">Sobre Lumina Home</p>
+      <h1>Objetos con alma,<br /><em>luz con intención.</em></h1>
+      <p>
+        En Lumina Home diseñamos espacios cálidos combinando cerámica artesanal, lino natural e iluminación ambiental minimalista. Creemos en una casa que evoluciona despacio con piezas honestas y atemporales.
+      </p>
+      <a class="button button-dark" href="{% url 'inicio' %}">Explorar tienda</a>
+    </div>
+    <div class="story-images">
+      <img
+        class="story-image-main"
+        src="https://images.unsplash.com/photo-1753932847231-7949af383b98?auto=format&fit=crop&w=1200&q=88"
+        alt="Lámpara artesanal iluminando un ambiente sereno"
+      />
+    </div>
+  </section>
+
+  <section class="values" aria-label="Nuestros valores">
+    <div class="value">
+      <span>01</span>
+      <h3>Diseño atemporal</h3>
+      <p>Piezas serenas que trascienden tendencias.</p>
+    </div>
+    <div class="value">
+      <span>02</span>
+      <h3>Materiales naturales</h3>
+      <p>Texturas honestas, elegidas con cuidado.</p>
+    </div>
+    <div class="value">
+      <span>03</span>
+      <h3>Envío responsable</h3>
+      <p>Embalajes reciclables y menos impacto.</p>
+    </div>
+    <div class="value">
+      <span>04</span>
+      <h3>Atención cercana</h3>
+      <p>Estamos contigo antes y después de tu compra.</p>
+    </div>
+  </section>
+{% endblock %}

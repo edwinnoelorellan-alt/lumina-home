@@ -1,0 +1,35 @@
+{% extends 'tienda/base.html' %}
+
+{% block title %}{{ titulo_categoria }} — Lumina Home{% endblock %}
+
+{% block content %}
+  <section class="featured section container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow eyebrow-clay">Colección Lumina Home</p>
+        <h1>{{ titulo_categoria }}</h1>
+      </div>
+      <a class="text-link" href="{% url 'inicio' %}">← Volver a inicio</a>
+    </div>
+
+    <div class="product-grid">
+      {% for producto in productos %}
+      <article class="product-card">
+        <a class="product-image" href="{% url 'detalle_producto' producto.id %}">
+          <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}" />
+          <span class="product-action">Ver detalle</span>
+        </a>
+        <div class="product-info">
+          <div>
+            <h3>{{ producto.nombre }}</h3>
+            <p>{{ producto.subtitulo }}</p>
+          </div>
+          <strong>${{ producto.precio }} MXN</strong>
+        </div>
+      </article>
+      {% empty %}
+      <p>Aún no hay productos registrados en la categoría {{ titulo_categoria }}.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
